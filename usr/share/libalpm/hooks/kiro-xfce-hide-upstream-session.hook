@@ -1,11 +1,13 @@
-# Re-hide upstream Xfce's wayland session after any xfce4 install/upgrade
+# Re-hide upstream Xfce's wayland session and its X11 "Xfce Session" (Kiro Xfce is the offered entry) after any
+# xfce4-session install/upgrade restores them.
 [Trigger]
 Operation = Install
 Operation = Upgrade
 Type = Path
 Target = usr/share/wayland-sessions/xfce-wayland.desktop
+Target = usr/share/xsessions/xfce.desktop
 
 [Action]
-Description = Hiding upstream Xfce wayland session till it is released
+Description = Hiding upstream Xfce sessions (Kiro Xfce is the supported entry)...
 When = PostTransaction
 Exec = /usr/bin/kiro-xfce-hide-upstream-session

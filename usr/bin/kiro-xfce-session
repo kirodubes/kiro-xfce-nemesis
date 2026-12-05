@@ -1,0 +1,26 @@
+#!/bin/sh
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+# Purpose:
+#   Session entry point for Kiro Xfce (kiro-xfce.desktop): gives a user who has
+#   no Xfce config yet the Kiro one from /etc/skel, then starts Xfce exactly as
+#   the upstream session does (startxfce4).
+# Why:
+#   /etc/skel only reaches users created after the desktop was installed; a user
+#   who existed before got plain Xfce (picard, 2026-12-05). An autostart entry is
+#   too late: xfconfd has read the settings by then. kiro-seed-config
+#   (kiro-system-files) copies the missing paths and never overwrites; guarded,
+#   since this package does not depend on kiro-system-files.
+#   No set -e: nothing before the exec may stop the login.
+#####################################################################
+
+[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/xfce4 .config/Thunar || true
+
+# SDDM sets DESKTOP_SESSION to this entry's file name (kiro-xfce); Kiro's scripts key on the plain name.
+export DESKTOP_SESSION=xfce
+
+exec startxfce4 "$@"

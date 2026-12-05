@@ -7,7 +7,9 @@ the XFCE edition are tested here first (Erik, 2026-12-05: "yes create kiro-xfce-
 production until Erik promotes, after testing. XFCE's look is fixed (Kiro ISO default): only fixes here.
 
 **Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
-`production` = `~/KIRO/kiro-xfce`). **Differs from production:** nothing yet.
+`production` = `~/KIRO/kiro-xfce`). **Differs from production:** its own session "Kiro Xfce" (`kiro-xfce.desktop` → `usr/bin/kiro-xfce-session`:
+`kiro-seed-config .config/xfce4 .config/Thunar`, `DESKTOP_SESSION=xfce`, `exec startxfce4`); the upstream X11 "Xfce Session"
+is hidden too (same hide script + hook as the Wayland one; the recipe's .install hides/un-hides).
 
 ## Project overview
 

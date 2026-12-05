@@ -5,9 +5,21 @@
 ### What Changed
 - **Testing twin `kiro-xfce-nemesis` created** from production `bb03927` (Erik). Changes to the XFCE edition are
   tested here first; the package provides/conflicts `kiro-xfce`.
+- **A user who existed before the XFCE edition was installed gets Kiro's XFCE config.** /etc/skel only reaches new
+  users; such a user got plain Xfce (picard, 2026-12-05). New session "Kiro Xfce" creates a missing ~/.config/xfce4
+  and ~/.config/Thunar from /etc/skel at login (never overwrites), then runs startxfce4. The upstream "Xfce Session"
+  is hidden, like the Wayland one already was (Erik).
+
+### Technical Details
+- `usr/share/xsessions/kiro-xfce.desktop` → `usr/bin/kiro-xfce-session` (`kiro-seed-config`, guarded;
+  `DESKTOP_SESSION=xfce` for Kiro's scripts; `exec startxfce4`). `kiro-xfce-hide-upstream-session` now hides
+  xfce-wayland.desktop and xfce.desktop; the hook targets both; the recipe's .install runs it and un-hides
+  xfce.desktop on removal. An autostart entry would be too late: xfconfd has read the settings by then.
 
 ### Files Modified
 - `CLAUDE.md`, `README.md` (twin header and note)
+- `usr/bin/kiro-xfce-session` (new), `usr/share/xsessions/kiro-xfce.desktop` (new), `usr/bin/kiro-xfce-hide-upstream-session`,
+  `usr/share/libalpm/hooks/kiro-xfce-hide-upstream-session.hook`
 
 ## 2026.12.03
 

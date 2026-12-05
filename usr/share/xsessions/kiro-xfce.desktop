@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Kiro Xfce
+Comment=Kiro Xfce edition (Xfce with Kiro's config, created at login when missing)
+Exec=kiro-xfce-session
+TryExec=startxfce4
+Type=Application
+DesktopNames=XFCE

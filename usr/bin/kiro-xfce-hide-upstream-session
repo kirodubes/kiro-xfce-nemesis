@@ -5,8 +5,10 @@
 #####################################################################
 #   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
 
-desktop=/usr/share/wayland-sessions/xfce-wayland.desktop
-
-[ -f "$desktop" ] || exit 0
-grep -q '^NoDisplay=true$' "$desktop" && exit 0
-printf 'NoDisplay=true\n' >> "$desktop"
+# xfce-wayland: the Wayland Xfce session, hidden as before. xfce.desktop: the upstream X11 "Xfce Session", hidden
+# since 2026-12-05 so "Kiro Xfce" (kiro-xfce-session, which creates a missing ~/.config/xfce4) is the one offered.
+for desktop in /usr/share/wayland-sessions/xfce-wayland.desktop /usr/share/xsessions/xfce.desktop; do
+    [ -f "$desktop" ] || continue
+    grep -q '^NoDisplay=true$' "$desktop" && continue
+    printf 'NoDisplay=true\n' >> "$desktop"
+done
