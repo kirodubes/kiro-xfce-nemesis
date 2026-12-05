@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.05
+
+### What Changed
+- **Testing twin `kiro-xfce-nemesis` created** from production `bb03927` (Erik). Changes to the XFCE edition are
+  tested here first; the package provides/conflicts `kiro-xfce`.
+
+### Files Modified
+- `CLAUDE.md`, `README.md` (twin header and note)
+
 ## 2026.12.03
 
 ### What Changed

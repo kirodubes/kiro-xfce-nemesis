@@ -4,6 +4,8 @@
 
 # kiro-xfce
 
+> **Testing twin** of [kiro-xfce](https://github.com/kirodubes/kiro-xfce): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released package. Not for daily use.
+
 Educational / tutorial repository for [Xfce 4](https://www.xfce.org/), the lightweight classic desktop environment. Part of the `~/EDU/` learning series — Erik's Xfce defaults dropped on top of a fresh Arch / Kiro install.
 
 ## What's in this repo

@@ -1,5 +1,14 @@
 # CLAUDE.md — kiro-xfce
 
+**This is kiro-xfce-nemesis, the testing twin of `~/KIRO/kiro-xfce`** (cloned with full history from production
+`bb03927`, 2026-12-05). Package `kiro-xfce-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-xfce-nemesis`, flow
+`flow-kiro-xfce-nemesis`, nemesis_repo) provides/conflicts `kiro-xfce`: an opt-in swap, never on an ISO list. Changes to
+the XFCE edition are tested here first (Erik, 2026-12-05: "yes create kiro-xfce-nemesis"). **Hold:** nothing goes to
+production until Erik promotes, after testing. XFCE's look is fixed (Kiro ISO default): only fixes here.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-xfce`). **Differs from production:** nothing yet.
+
 ## Project overview
 
 See [README.md](./README.md) for the user-facing description of this repo.
