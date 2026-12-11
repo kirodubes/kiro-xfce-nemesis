@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026.12.11
+
+### What Changed
+- **The brightness keys work again.** They called `xbacklight`, which does nothing on the modesetting driver most
+  laptops use today. They now call `brightnessctl`, like the tiling WM editions. The same change is in production kiro-xfce.
+
+### Technical Details
+- `xfce4-keyboard-shortcuts.xml`: `XF86MonBrightnessUp/Down` → `brightnessctl -c backlight set +10%` / `10%-`
+  (`-c backlight` skips keyboard LEDs); `keybindings.txt` follows. xfce4-power-manager does not handle the keys
+  (`handle-brightness-keys` unset), so they are not stepped twice. `brightnessctl` added to the recipe's `depends`.
+  Existing users keep their own xfconf (skel is copied once): only new users and fresh installs get the new keys.
+- Added to the "Keybinding overrides" list in CLAUDE.md so a VM-sync pass keeps it.
+
+### Files Modified
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`
+- `etc/skel/.config/xfce4/keybindings.txt`
+- `CLAUDE.md`
+
 ## 2026.12.05
 
 ### What Changed

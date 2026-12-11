@@ -34,6 +34,9 @@ let the VM value win:
 - **`Print` → `xfce4-screenshooter -f`** — keep this. It was changed to a `scrot … → Pictures`
   command in the 2026-06-29 VM-sync pass and reverted on 2026-06-30. The canonical screenshot key
   is `xfce4-screenshooter -f`; do not flip it back to `scrot`.
+- **`XF86MonBrightnessUp/Down` → `brightnessctl -c backlight set +10%` / `10%-`** (2026-12-11) — keep this.
+  `xbacklight` does nothing on the modesetting driver, and without `-c backlight` brightnessctl can pick a keyboard
+  LED. HQ's `desktop-test-box.sh` fails an edition whose key config still calls xbacklight.
 
 When in doubt about a binding that a sync wants to change, check this list and the CHANGELOG
 before overwriting.

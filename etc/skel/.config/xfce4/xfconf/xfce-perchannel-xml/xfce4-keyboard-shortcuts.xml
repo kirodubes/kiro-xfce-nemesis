@@ -124,8 +124,8 @@
       <property name="XF86AudioRaiseVolume" type="string" value="pamixer -i 10"/>
       <property name="XF86AudioLowerVolume" type="string" value="pamixer -d 10"/>
       <property name="XF86AudioMute" type="string" value="pamixer -t"/>
-      <property name="XF86MonBrightnessUp" type="string" value="xbacklight -inc 10"/>
-      <property name="XF86MonBrightnessDown" type="string" value="xbacklight -dec 10"/>
+      <property name="XF86MonBrightnessUp" type="string" value="brightnessctl -c backlight set +10%"/>
+      <property name="XF86MonBrightnessDown" type="string" value="brightnessctl -c backlight set 10%-"/>
       <property name="&lt;Super&gt;k" type="string" value="kiro-keybindings"/>
       <property name="&lt;Primary&gt;&lt;Super&gt;a" type="string" value="pavucontrol"/>
       <property name="&lt;Primary&gt;&lt;Super&gt;l" type="string" value="archlinux-betterlockscreen"/>

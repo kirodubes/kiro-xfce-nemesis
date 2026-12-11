@@ -115,8 +115,8 @@
   ctrl + alt + u            pavucontrol (audio mixer)
   super + p                 xfce4-display-settings (display)
   XF86Display               xfce4-display-settings (display)
-  XF86MonBrightnessUp       xbacklight -inc 10 (brightness up)
-  XF86MonBrightnessDown     xbacklight -dec 10 (brightness down)
+  XF86MonBrightnessUp       brightnessctl +10% (brightness up)
+  XF86MonBrightnessDown     brightnessctl -10% (brightness down)
   XF86AudioMicMute          toggle microphone mute
   alt + XF86AudioRaiseVolume  raise volume by 1%
   alt + XF86AudioLowerVolume  lower volume by 1%
