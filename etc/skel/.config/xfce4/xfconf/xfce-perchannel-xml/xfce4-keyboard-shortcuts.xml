@@ -87,7 +87,7 @@
       <property name="F12" type="string" value="alacritty"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;k" type="string" value="archlinux-logout"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;e" type="string" value="archlinux-tweak-tool"/>
-      <property name="&lt;Primary&gt;&lt;Alt&gt;h" type="string" value="ohmychadwm-tweak-tool"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;h" type="string" value="kiro-xfce-premium-key"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;r" type="string" value="archlinux-betterlockscreen"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;n" type="string" value="xfce4-settings-manager"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;comma" type="string" value="mintstick -m iso"/>

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+# Purpose:
+#   Ctrl+Alt+H in XFCE: open KiroTux XFCE Premium when it is installed,
+#   otherwise open the offline slideshow of the app (every tab and every
+#   look) in the browser.
+# Why:
+#   Free Kiro XFCE users had no way to see what the premium app does
+#   (Erik, 2026-12-12: "create something for the free kiro to promote the
+#   app"). On KiroTux XFCE the same key simply opens the app. Only the
+#   check and the pictures live here: no premium code in this repo.
+#####################################################################
+
+set -euo pipefail
+
+if command -v kirotux-xfce-premium >/dev/null 2>&1; then
+    exec kirotux-xfce-premium
+fi
+exec xdg-open /usr/share/kiro-xfce/kirotux-xfce-premium/index.html

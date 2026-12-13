@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12.13
+
+### What Changed
+- **Ctrl+Alt+H shows KiroTux XFCE Premium.** Without the app it opens an offline slideshow of it in the browser
+  (every tab, then all 190 looks, with a Ko-fi button); with the app installed it opens the app. It used to open
+  ohmychadwm-tweak-tool in XFCE. The same change is in production kiro-xfce (00fa5c1).
+
+### Technical Details
+- Mirrored by hand from production 00fa5c1: `usr/bin/kiro-xfce-premium-key`, the page in
+  `usr/share/kiro-xfce/kirotux-xfce-premium/`, its generator `tools/make-premium-page.py` + `tools/premium-page.html`,
+  the `<Primary><Alt>h` binding and the `keybindings.txt` line. See production's CHANGELOG for the details.
+
+### Files Modified
+- `usr/bin/kiro-xfce-premium-key` (new), `usr/share/kiro-xfce/kirotux-xfce-premium/` (new), `tools/` (2 new)
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`,
+  `etc/skel/.config/xfce4/keybindings.txt`, `CHANGELOG.md`
+
 ## 2026.12.11
 
 ### What Changed
