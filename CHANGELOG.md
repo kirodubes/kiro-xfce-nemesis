@@ -11,6 +11,7 @@
 - Mirrored by hand from production 00fa5c1: `usr/bin/kiro-xfce-premium-key`, the page in
   `usr/share/kiro-xfce/kirotux-xfce-premium/`, its generator `tools/make-premium-page.py` + `tools/premium-page.html`,
   the `<Primary><Alt>h` binding and the `keybindings.txt` line. See production's CHANGELOG for the details.
+- The Ko-fi button opens in a new tab (mirror of production 2fdb1d8).
 
 ### Files Modified
 - `usr/bin/kiro-xfce-premium-key` (new), `usr/share/kiro-xfce/kirotux-xfce-premium/` (new), `tools/` (2 new)
