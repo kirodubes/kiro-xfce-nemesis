@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Build the offline KiroTux XFCE Premium slideshow shipped in usr/share/kiro-xfce/kirotux-xfce-premium/."""
+"""Build the offline KiroTux XFCE Premium page shipped in usr/share/kiro-xfce/kirotux-xfce-premium/."""
 
 import html
-import json
 import shutil
 import sys
 from pathlib import Path
@@ -61,32 +60,41 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "img").mkdir(parents=True)
 
-    slides = []
+    # (group id, group title, [(anchor id, image, title, text)])
+    groups = [("app", "The app", [])]
     for shot in tabs:
         page = shot.stem.split("-", 1)[1]
         _save(shot, OUT / f"img/tab-{page}.jpg", TAB_WIDTH)
         title, text = TAB_TEXT[page]
-        slides.append({"img": f"img/tab-{page}.jpg", "group": "The app", "title": title, "text": text})
-    groups = [("Ready-made looks", builtin)]
-    groups += [(f"{name} looks", [lk for lk in seasonal if lk["season"] == key]) for key, name in SEASONS]
-    for group, looks in groups:
-        for look in looks:
+        groups[0][2].append((f"tab-{page}", f"img/tab-{page}.jpg", title, text))
+    looks = [("ready-made", "Ready-made looks", builtin)]
+    looks += [(key, f"{name} looks", [lk for lk in seasonal if lk["season"] == key]) for key, name in SEASONS]
+    for gid, gtitle, group in looks:
+        items = []
+        for look in group:
             src = APP / f"previews/{look['key']}.jpg"
             if not src.exists():
                 sys.exit(f"no preview for {look['key']}")
             _save(src, OUT / f"img/{look['key']}.jpg", LOOK_WIDTH)
-            slides.append({"img": f"img/{look['key']}.jpg", "group": group, "title": look["name"],
-                           "text": look["desc"]})
+            items.append((f"look-{look['key']}", f"img/{look['key']}.jpg", look["name"], look["desc"]))
+        groups.append((gid, gtitle, items))
+
+    esc = html.escape
+    index, body = [], []
+    for gid, gtitle, items in groups:
+        links = "".join(f'<li><a href="#{aid}">{esc(title)}</a></li>' for aid, _img, title, _text in items)
+        index.append(f'<h3><a href="#{gid}">{esc(gtitle)}</a></h3><ul>{links}</ul>')
+        body.append(f'<h2 id="{gid}">{esc(gtitle)}</h2>')
+        body += [f'<section class="item" id="{aid}"><img loading="lazy" src="{img}" alt="{esc(title)}">'
+                 f"<h3>{esc(title)}</h3><p>{esc(text)}</p></section>" for aid, img, title, text in items]
 
     page = (REPO / "tools/premium-page.html").read_text()
-    # </ inside a script block would end it early
-    data = json.dumps(slides, ensure_ascii=False).replace("</", "<\\/")
-    page = page.replace("@@SLIDES@@", data).replace("@@KOFI@@", html.escape(KOFI))
-    page = page.replace("@@LOOKS@@", str(len(builtin) + len(seasonal)))
+    page = page.replace("@@INDEX@@", "\n".join(index)).replace("@@ITEMS@@", "\n".join(body))
+    page = page.replace("@@KOFI@@", esc(KOFI)).replace("@@LOOKS@@", str(len(builtin) + len(seasonal)))
     (OUT / "index.html").write_text(page)
     total = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
-    print(f"{OUT}: {len(slides)} slides, {total / 1e6:.1f} MB")
-
+    count = sum(len(items) for _gid, _gtitle, items in groups)
+    print(f"{OUT}: {count} items, {total / 1e6:.1f} MB")
 
 if __name__ == "__main__":
     main()

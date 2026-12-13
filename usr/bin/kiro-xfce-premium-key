@@ -7,18 +7,47 @@
 #
 # Purpose:
 #   Ctrl+Alt+H in XFCE: open KiroTux XFCE Premium when it is installed,
-#   otherwise open the offline slideshow of the app (every tab and every
-#   look) in the browser.
+#   otherwise open the offline page of the app (every tab and every look)
+#   in a web browser. With no browser installed, a notification says so.
 # Why:
 #   Free Kiro XFCE users had no way to see what the premium app does
 #   (Erik, 2026-12-12: "create something for the free kiro to promote the
 #   app"). On KiroTux XFCE the same key simply opens the app. Only the
 #   check and the pictures live here: no premium code in this repo.
+#   xdg-open alone is not enough: without a browser it hands the page to
+#   whatever opens HTML files (Mousepad shows the raw code).
 #####################################################################
 
 set -euo pipefail
 
+PAGE=/usr/share/kiro-xfce/kirotux-xfce-premium/index.html
+
+# Print the .desktop file of a real web browser: the default one first, then any with Categories=WebBrowser
+# (same detection as kiro-news).
+find_browser() {
+    local dirs dir f def="" exe
+    dirs="${XDG_DATA_HOME:-$HOME/.local/share}:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+    command -v xdg-settings >/dev/null 2>&1 && def="$(xdg-settings get default-web-browser 2>/dev/null || true)"
+    local IFS=:
+    for f in $(for dir in $dirs; do [[ -n "$def" ]] && printf '%s:' "$dir/applications/$def"; done) \
+             $(for dir in $dirs; do grep -lsE '^Categories=.*WebBrowser' "$dir"/applications/*.desktop | tr '\n' ':' || true; done); do
+        [[ -f "$f" ]] || continue
+        exe="$(grep -m1 '^Exec=' "$f" | sed -E 's/^Exec=//; s/^env ([^ ]+=[^ ]+ )+//' | cut -d' ' -f1 || true)"
+        # launchers that only pass the page on (XFCE's "Web Browser" entry is exo-open) are not a browser
+        case "${exe##*/}" in exo-open|xdg-open|gio|kde-open|kde-open5|kfmclient) continue ;; esac
+        [[ -n "$exe" ]] && command -v "$exe" >/dev/null 2>&1 && { printf '%s' "$f"; return 0; }
+    done
+    return 0
+}
+
 if command -v kirotux-xfce-premium >/dev/null 2>&1; then
     exec kirotux-xfce-premium
 fi
-exec xdg-open /usr/share/kiro-xfce/kirotux-xfce-premium/index.html
+
+browser="$(find_browser)"
+if [[ -n "$browser" ]]; then
+    gio launch "$browser" "$PAGE" >/dev/null 2>&1 && exit 0
+    xdg-open "$PAGE" >/dev/null 2>&1 && exit 0
+fi
+notify-send --app-name="Kiro" --icon=dialog-warning --expire-time=60000 "No web browser found" \
+    "Install a web browser to see KiroTux XFCE Premium, or open ${PAGE} in one." || true

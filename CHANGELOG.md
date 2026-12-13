@@ -12,6 +12,8 @@
   `usr/share/kiro-xfce/kirotux-xfce-premium/`, its generator `tools/make-premium-page.py` + `tools/premium-page.html`,
   the `<Primary><Alt>h` binding and the `keybindings.txt` line. See production's CHANGELOG for the details.
 - The Ko-fi button opens in a new tab (mirror of production 2fdb1d8).
+- The page is now a link list on top plus all 200 items to scroll (no slideshow), and the key shows a "No web
+  browser found" notification when there is no browser (mirror of production 45a84e7).
 
 ### Files Modified
 - `usr/bin/kiro-xfce-premium-key` (new), `usr/share/kiro-xfce/kirotux-xfce-premium/` (new), `tools/` (2 new)
