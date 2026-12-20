@@ -1,0 +1,28 @@
+#!/bin/sh
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+# Purpose: runs inside an XFCE session (started from /etc/xdg/autostart),
+#   waits until the X session ends and then stops the print queue applet
+#   (system-config-printer) of this login, so it ends with the session.
+# Why: the applet keeps running after logout. It was then the only process
+#   left in the old login, which stayed "closing" and kept the user's xfconfd
+#   alive, so the next login read stale XFCE settings. Found on a Kiro
+#   26.12.13 XFCE install (QEMU), 2026-12-20.
+#####################################################################
+
+command -v xprop >/dev/null 2>&1 || exit 0
+xprop -root _NET_SUPPORTED >/dev/null 2>&1 || exit 0
+
+# xprop -spy exits when X goes away
+xprop -root -spy _NET_ACTIVE_WINDOW >/dev/null 2>&1
+
+# only the applet of this login: same session cgroup as this helper
+own_cgroup=$(cat /proc/$$/cgroup 2>/dev/null)
+for pid in $(pgrep -u "$(id -u)" -f '/usr/share/system-config-printer/applet.py'); do
+	[ "$(cat "/proc/$pid/cgroup" 2>/dev/null)" = "$own_cgroup" ] && kill "$pid" 2>/dev/null
+done
+exit 0

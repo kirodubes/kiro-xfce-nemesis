@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kiro XFCE print applet logout
+Comment=Stops the print queue applet when the XFCE session ends
+Exec=/usr/bin/kiro-xfce-print-applet-logout
+OnlyShowIn=XFCE;
+NoDisplay=true

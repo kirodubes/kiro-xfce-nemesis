@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12.20
+
+### What Changed
+- **The print queue applet now ends with the XFCE session**, so the old login no longer stays "closing" with a
+  stale xfconfd for the next login. Mirrored from production kiro-xfce (same day); details and test there.
+
+### Technical Details
+- Same two files as production: a helper that waits for X to end (`xprop -root -spy`) and kills only the
+  `applet.py` of its own session cgroup, started from `/etc/xdg/autostart` (XFCE only).
+
+### Files Modified
+- `usr/bin/kiro-xfce-print-applet-logout` (new)
+- `etc/xdg/autostart/kiro-xfce-print-applet-logout.desktop` (new)
+
 ## 2026.12.13
 
 ### What Changed
