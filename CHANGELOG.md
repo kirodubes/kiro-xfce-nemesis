@@ -3,6 +3,8 @@
 ## 2026.12.20
 
 ### What Changed
+- **XFCE users who installed earlier get screen sleep at 15 minutes** (once per user, only where the old default
+  blank 15 + sleep 30 is still set). Mirrored from production kiro-xfce (same day); details and test there.
 - **The print queue applet now ends with the XFCE session**, so the old login no longer stays "closing" with a
   stale xfconfd for the next login. Mirrored from production kiro-xfce (same day); details and test there.
 
@@ -11,6 +13,8 @@
   `applet.py` of its own session cgroup, started from `/etc/xdg/autostart` (XFCE only).
 
 ### Files Modified
+- `usr/bin/kiro-xfce-dpms-sleep-15` (new)
+- `etc/xdg/autostart/kiro-xfce-dpms-sleep-15.desktop` (new)
 - `usr/bin/kiro-xfce-print-applet-logout` (new)
 - `etc/xdg/autostart/kiro-xfce-print-applet-logout.desktop` (new)
 

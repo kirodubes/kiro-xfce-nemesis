@@ -1,0 +1,39 @@
+#!/bin/sh
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+# Purpose: runs once per user inside an XFCE session (started from
+#   /etc/xdg/autostart). Where the power manager still has Kiro's old
+#   default (blank 15 + DPMS sleep 30), the sleep becomes 15 minutes, for
+#   AC and battery separately. A user's own values are left alone. A marker
+#   in ~/.local/state/kiro-xfce makes it a one-time step.
+# Why: kiro-xfce ships sleep 15 since 2026-11-27, but /etc/skel only reaches
+#   new users. The 15-minute blank skips a screen on a second GPU, DPMS
+#   sleep reaches every screen. The same check as ohmychadwm-tweak-tool's
+#   dpms_sleep_15, which runs only at ohmychadwm logins.
+#   No set -e: it must never stop or delay the session. Exits 0.
+#####################################################################
+
+command -v xfconf-query >/dev/null 2>&1 || exit 0
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/kiro-xfce"
+mark="$state/dpms-sleep-15"
+[ -e "$mark" ] && exit 0
+
+# xfconfd not reachable yet: no marker, try again at the next login
+xfconf-query -l >/dev/null 2>&1 || exit 0
+
+channel=xfce4-power-manager
+for power in ac battery; do
+	blank=$(xfconf-query -c "$channel" -p "/$channel/blank-on-$power" 2>/dev/null)
+	sleep=$(xfconf-query -c "$channel" -p "/$channel/dpms-on-$power-sleep" 2>/dev/null)
+	if [ "$blank" = 15 ] && [ "$sleep" = 30 ]; then
+		xfconf-query -c "$channel" -p "/$channel/dpms-on-$power-sleep" -s 15 2>/dev/null
+	fi
+done
+
+mkdir -p "$state" 2>/dev/null && date +%F >"$mark" 2>/dev/null
+exit 0

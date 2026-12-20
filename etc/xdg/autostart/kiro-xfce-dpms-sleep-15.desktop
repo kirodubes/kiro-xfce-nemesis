@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kiro XFCE screen sleep 15
+Comment=Once per user: screens sleep after 15 minutes where the old default of 30 is still set
+Exec=/usr/bin/kiro-xfce-dpms-sleep-15
+OnlyShowIn=XFCE;
+NoDisplay=true
