@@ -7,16 +7,19 @@
   blank 15 + sleep 30 is still set). Mirrored from production kiro-xfce (same day); details and test there.
 - **The print queue applet now ends with the XFCE session**, so the old login no longer stays "closing" with a
   stale xfconfd for the next login. Mirrored from production kiro-xfce (same day); details and test there.
+- **Super+Ctrl+Shift+G opens the Gaming Tweak Tool.** The key runs `gaming-tweak-tool`; when the paid Premium is installed the same command opens Premium. It sits next to Super+Ctrl+S (kiro-keybindings) and is listed in the keybindings cheatsheet.
 
 ### Technical Details
 - Same two files as production: a helper that waits for X to end (`xprop -root -spy`) and kills only the
   `applet.py` of its own session cgroup, started from `/etc/xdg/autostart` (XFCE only).
+- Added in the same syntax as the existing `kiro-keybindings` (Super+Ctrl+S) binding, directly after it; no existing Super+Ctrl+Shift+G binding was present. Cheatsheet line: `super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)`.
 
 ### Files Modified
 - `usr/bin/kiro-xfce-dpms-sleep-15` (new)
 - `etc/xdg/autostart/kiro-xfce-dpms-sleep-15.desktop` (new)
 - `usr/bin/kiro-xfce-print-applet-logout` (new)
 - `etc/xdg/autostart/kiro-xfce-print-applet-logout.desktop` (new)
+- `etc/skel/.config/xfce4/keybindings.txt`, `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`
 
 ## 2026.12.13
 

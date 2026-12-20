@@ -114,6 +114,7 @@
       <property name="&lt;Primary&gt;&lt;Alt&gt;b" type="string" value="brave --password-store=basic"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;d" type="string" value="obs"/>
       <property name="&lt;Primary&gt;&lt;Super&gt;s" type="string" value="kiro-keybindings"/>
+      <property name="&lt;Primary&gt;&lt;Super&gt;&lt;Shift&gt;g" type="string" value="gaming-tweak-tool"/>
       <property name="&lt;Primary&gt;&lt;Super&gt;space" type="string" value="variety --selector"/>
       <property name="&lt;Super&gt;e" type="string" value="code"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;Escape" type="string" value="xkill"/>

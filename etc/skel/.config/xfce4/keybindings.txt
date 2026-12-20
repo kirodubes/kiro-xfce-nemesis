@@ -142,5 +142,6 @@
   ctrl + alt + comma        mintstick -m iso (USB image writer)
   ctrl + Escape             xfdesktop --menu (desktop menu)
   ctrl + super + s          kiro-keybindings (this cheatsheet)
+  ctrl + super + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   super + ctrl + l          archlinux-betterlockscreen (lock screen)
   super + k                 kiro-keybindings (this cheatsheet)
