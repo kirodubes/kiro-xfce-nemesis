@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kiro XFCE login sound
+Comment=Plays the login sound when event sounds are enabled in the XFCE appearance settings
+Exec=canberra-gtk-play -i service-login
+OnlyShowIn=XFCE;
+NoDisplay=true

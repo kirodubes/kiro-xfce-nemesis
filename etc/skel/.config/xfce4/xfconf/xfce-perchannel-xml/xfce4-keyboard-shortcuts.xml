@@ -122,8 +122,8 @@
       <property name="&lt;Super&gt;&lt;Shift&gt;KP_Enter" type="string" value="thunar"/>
       <property name="&lt;Alt&gt;r" type="string" value="rofi-theme-selector"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;w" type="string" value="fastfetch-tweak-tool"/>
-      <property name="XF86AudioRaiseVolume" type="string" value="pamixer -i 10"/>
-      <property name="XF86AudioLowerVolume" type="string" value="pamixer -d 10"/>
+      <property name="XF86AudioRaiseVolume" type="string" value="sh -c &quot;pamixer -i 10; canberra-gtk-play -i audio-volume-change&quot;"/>
+      <property name="XF86AudioLowerVolume" type="string" value="sh -c &quot;pamixer -d 10; canberra-gtk-play -i audio-volume-change&quot;"/>
       <property name="XF86AudioMute" type="string" value="pamixer -t"/>
       <property name="XF86MonBrightnessUp" type="string" value="brightnessctl -c backlight set +10%"/>
       <property name="XF86MonBrightnessDown" type="string" value="brightnessctl -c backlight set 10%-"/>
@@ -136,8 +136,8 @@
       <property name="&lt;Super&gt;&lt;Shift&gt;n" type="string" value="code"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;m" type="string" value="spotify"/>
       <property name="XF86AudioMicMute" type="string" value="pamixer --default-source -t"/>
-      <property name="&lt;Alt&gt;XF86AudioRaiseVolume" type="string" value="pamixer -i 1"/>
-      <property name="&lt;Alt&gt;XF86AudioLowerVolume" type="string" value="pamixer -d 1"/>
+      <property name="&lt;Alt&gt;XF86AudioRaiseVolume" type="string" value="sh -c &quot;pamixer -i 1; canberra-gtk-play -i audio-volume-change&quot;"/>
+      <property name="&lt;Alt&gt;XF86AudioLowerVolume" type="string" value="sh -c &quot;pamixer -d 1; canberra-gtk-play -i audio-volume-change&quot;"/>
     </property>
   </property>
   <property name="xfwm4" type="empty">

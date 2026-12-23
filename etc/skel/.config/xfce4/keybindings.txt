@@ -108,8 +108,8 @@
   XF86AudioStop             playerctl stop
   XF86AudioPrev             playerctl previous
   XF86AudioNext             playerctl next
-  XF86AudioRaiseVolume      pamixer -i 10 (volume up)
-  XF86AudioLowerVolume      pamixer -d 10 (volume down)
+  XF86AudioRaiseVolume      volume up by 10%, with a sound
+  XF86AudioLowerVolume      volume down by 10%, with a sound
   XF86AudioMute             pamixer -t (mute toggle)
   super + v                 pavucontrol (audio mixer)
   ctrl + alt + u            pavucontrol (audio mixer)
@@ -118,8 +118,8 @@
   XF86MonBrightnessUp       brightnessctl +10% (brightness up)
   XF86MonBrightnessDown     brightnessctl -10% (brightness down)
   XF86AudioMicMute          toggle microphone mute
-  alt + XF86AudioRaiseVolume  raise volume by 1%
-  alt + XF86AudioLowerVolume  lower volume by 1%
+  alt + XF86AudioRaiseVolume  raise volume by 1%, with a sound
+  alt + XF86AudioLowerVolume  lower volume by 1%, with a sound
 
 ── 7. Screenshots ────────────────────────────────────────────────────────────
   Print                     xfce4-screenshooter -f (fullscreen)

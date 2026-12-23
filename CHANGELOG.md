@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026.12.23
+
+### What Changed
+- **Kiro's XFCE now has sounds.** New users hear a login sound, a sound on the volume keys, and a sound with
+  notifications from apps that ask for one. They come from the ocean sound theme, which the Kiro ISO ships from now on;
+  without it the standard freedesktop sounds play. Turn them off in Settings > Appearance > "Enable event sounds".
+  Existing users keep their own settings, so nothing changes for them.
+
+### Technical Details
+- `xsettings.xml`: `EnableEventSounds` true, `SoundThemeName` ocean. libcanberra reads both through GTK, so that one
+  switch also silences the login sound and the volume keys.
+- The volume keys run `pamixer`, which bypasses the sound option of XFCE's volume plugin, so the shortcut itself calls
+  `canberra-gtk-play -i audio-volume-change` after it. Mute stays silent.
+- The login sound starts from `/etc/xdg/autostart` (XFCE only). `libcanberra` is now a dependency of the package.
+  ocean-sound-theme is not, so users can remove it.
+
+### Files Modified
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml`
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`
+- `etc/skel/.config/xfce4/keybindings.txt`
+- `etc/xdg/autostart/kiro-xfce-login-sound.desktop` (new)
+- `CLAUDE.md`
+
 ## 2026.12.20
 
 ### What Changed

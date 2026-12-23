@@ -37,6 +37,8 @@ let the VM value win:
 - **`XF86MonBrightnessUp/Down` → `brightnessctl -c backlight set +10%` / `10%-`** (2026-12-11) — keep this.
   `xbacklight` does nothing on the modesetting driver, and without `-c backlight` brightnessctl can pick a keyboard
   LED. HQ's `desktop-test-box.sh` fails an edition whose key config still calls xbacklight.
+- **`XF86AudioRaiseVolume/LowerVolume` (and the Alt 1% keys) → `sh -c "pamixer …; canberra-gtk-play -i audio-volume-change"`**
+  (2026-12-23) — keep the second half: it is the volume sound. pamixer bypasses XFCE's own volume plugin.
 
 When in doubt about a binding that a sync wants to change, check this list and the CHANGELOG
 before overwriting.
